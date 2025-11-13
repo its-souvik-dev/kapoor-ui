@@ -15,10 +15,19 @@ export default function Status() {
     { id: 6, value: "2.5k+", label: "Drivers", sub: "Skilled Workforce" }
   ];
 
-  // motion variants
+  // ✔ FIXED easing — no strings allowed in FM11
+  const easing = [0.25, 0.1, 0.25, 1]; // easeOut curve
+
   const leftVariant = {
     hidden: { x: -80, opacity: 0 },
-    show: { x: 0, opacity: 1, transition: { duration: 0.7, ease: "easeOut" } }
+    show: {
+      x: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.7,
+        ease: easing,
+      },
+    },
   };
 
   const rightVariant = {
@@ -26,20 +35,22 @@ export default function Status() {
     show: {
       x: 0,
       opacity: 1,
-      transition: { duration: 0.7, ease: "easeOut", delay: 0.15 }
-    }
+      transition: {
+        duration: 0.7,
+        ease: easing,
+        delay: 0.15,
+      },
+    },
   };
 
   return (
     <section
-      className="w-screen py-20  mx-auto min-h-[500px] bg-white rounded-xl shadow relative overflow-hidden"
+      className="w-screen py-20 mx-auto min-h-[500px] bg-white rounded-xl shadow relative overflow-hidden"
       onMouseEnter={() => setShow(true)}
       onMouseLeave={() => setShow(false)}
     >
-      {/* WHITE DEFAULT SCREEN */}
-      {!show && (
-        <div className="absolute inset-0 bg-white"></div>
-      )}
+      {/* DEFAULT WHITE SCREEN */}
+      {!show && <div className="absolute inset-0 bg-white"></div>}
 
       <AnimatePresence>
         {show && (
@@ -49,12 +60,8 @@ export default function Status() {
             animate="show"
             exit="hidden"
           >
-
             {/* LEFT IMAGE */}
-            <motion.div
-              variants={leftVariant}
-              className="flex justify-center"
-            >
+            <motion.div variants={leftVariant} className="flex justify-center">
               <Image
                 src="/image/home_animation_s4.webp"
                 alt="Logistics"
@@ -74,7 +81,6 @@ export default function Status() {
                 </div>
               ))}
             </motion.div>
-
           </motion.div>
         )}
       </AnimatePresence>
