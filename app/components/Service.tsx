@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 
 const Service = () => {
-  const [hoveredCard, setHoveredCard] = useState(null);
+  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
   const services = [
     {
